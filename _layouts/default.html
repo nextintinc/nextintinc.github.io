@@ -3,16 +3,38 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>{{ page.title | default: site.title }}</title>
-  {% if page.description %}
-  <meta name="description" content="{{ page.description }}"/>
+  {% assign meta_title = page.title | default: site.title %}
+  {% assign meta_description = page.description | default: site.description %}
+  {% capture meta_url %}{{ site.url }}{{ page.url }}{% endcapture %}
+  {% if page.og_url %}{% assign meta_url = page.og_url %}{% endif %}
+  {% assign og_title = page.og_title | default: meta_title %}
+  {% assign og_description = page.og_description | default: meta_description %}
+  {% assign twitter_title = page.twitter_title | default: og_title %}
+  {% assign twitter_description = page.twitter_description | default: og_description %}
+  {% if page.og_image %}
+    {% assign og_image = page.og_image %}
+  {% elsif page.image %}
+    {% assign og_image = page.image %}
   {% else %}
-  <meta name="description" content="{{ site.description }}"/>
+    {% assign og_image = site.url | append: '/assets/icons/og-default.png' %}
   {% endif %}
-  <meta name="author" content="{{ site.author }}"/>
+  {% unless og_image contains '://' %}
+    {% assign og_image = site.url | append: og_image %}
+  {% endunless %}
+  {% if page.twitter_image %}
+    {% assign twitter_image = page.twitter_image %}
+  {% else %}
+    {% assign twitter_image = og_image %}
+  {% endif %}
+  {% unless twitter_image contains '://' %}
+    {% assign twitter_image = site.url | append: twitter_image %}
+  {% endunless %}
+  <title>{{ meta_title | escape }}</title>
+  <meta name="description" content="{{ meta_description | escape }}"/>
+  <meta name="author" content="{{ site.author | escape }}"/>
   <meta name="robots" content="index, follow"/>
-  <meta name="theme-color" content="#30bd9b"/>
-  <link rel="canonical" href="{{ site.url }}{{ page.url }}"/>
+  <meta name="theme-color" content="{{ page.theme_color | default: '#30bd9b' }}"/>
+  <link rel="canonical" href="{{ meta_url | escape }}"/>
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/favicon-192x192.png"/>
@@ -22,19 +44,23 @@
   <link rel="icon" type="image/x-icon" href="/favicon.ico"/>
 
   <!-- Open Graph / Social Media Meta Tags -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="{{ page.title | default: site.title }}" />
-  <meta property="og:description" content="{{ page.description | default: site.description }}" />
-  <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
-  <meta property="og:site_name" content="{{ site.title }}" />
-  <meta property="og:locale" content="en_IN" />
-  <meta property="og:image" content="{{ site.url }}/assets/icons/og-default.png" />
+  <meta property="og:type" content="{{ page.og_type | default: 'website' | escape }}" />
+  <meta property="og:title" content="{{ og_title | escape }}" />
+  <meta property="og:description" content="{{ og_description | escape }}" />
+  <meta property="og:url" content="{{ meta_url | escape }}" />
+  <meta property="og:site_name" content="{{ page.og_site_name | default: site.title | escape }}" />
+  <meta property="og:locale" content="{{ page.og_locale | default: 'en_IN' | escape }}" />
+  <meta property="og:image" content="{{ og_image | escape }}" />
+  {% if page.og_image_alt %}<meta property="og:image:alt" content="{{ page.og_image_alt | escape }}" />{% endif %}
+  {% if page.og_image_width %}<meta property="og:image:width" content="{{ page.og_image_width | escape }}" />{% endif %}
+  {% if page.og_image_height %}<meta property="og:image:height" content="{{ page.og_image_height | escape }}" />{% endif %}
 
   <!-- Twitter Card Meta Tags -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="{{ page.title | default: site.title }}" />
-  <meta name="twitter:description" content="{{ page.description | default: site.description }}" />
-  <meta name="twitter:image" content="{{ site.url }}/assets/icons/og-default.png" />
+  <meta name="twitter:card" content="{{ page.twitter_card | default: 'summary_large_image' | escape }}" />
+  <meta name="twitter:title" content="{{ twitter_title | escape }}" />
+  <meta name="twitter:description" content="{{ twitter_description | escape }}" />
+  <meta name="twitter:image" content="{{ twitter_image | escape }}" />
+  {% if page.twitter_image_alt %}<meta name="twitter:image:alt" content="{{ page.twitter_image_alt | escape }}" />{% endif %}
 
   {% if site.google_analytics %}
   <!-- Google Analytics -->
