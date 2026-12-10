@@ -45,7 +45,7 @@
   <title>{{ meta_title | escape }}</title>
   <meta name="description" content="{{ meta_description | escape }}"/>
   <meta name="author" content="{{ site.author | escape }}"/>
-  <meta name="robots" content="index, follow"/>
+  <meta name="robots" content="{{ page.robots | default: 'index, follow' | escape }}"/>
   <meta name="theme-color" content="{{ page.theme_color | default: '#30bd9b' }}"/>
   <link rel="canonical" href="{{ meta_url | escape }}"/>
 
