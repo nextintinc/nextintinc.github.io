@@ -1031,9 +1031,10 @@ permalink: /
   <div class="container">
     <div class="head-text"><div class="sec-tag">📚 Blogs &amp; Guides</div><h2>Useful Resources</h2><p>Read our latest guides, news, and informative articles.</p></div>
     <div class="feat-grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+      {% assign excluded_urls = "/miso-app/,/sumbreak-number-merge-puzzle-app/,/udhari-book-app/,/car-kundali-obd2-scanner-app/,/evm-voting-machine-mock-poll/,/govfitai-app/,/ladki-bahin-yojana-ekyc-app/,/nari-shakti-doot-app-ladki-bahin-yojana-2026/,/agristack-farmer-registration-app/,/setkari-karjmafi-krushi-yojana-app/,/mahila-shetkari-pramanpatra-app/,/cng-pump-status-app/,/rummy-jodi-app/,/zip-puzzle-app/,/labor-manager-app/,/pronotecam-gps-camera-notes-app/,/rummy-friends-club-app/,/wa-status-saver-app/,/aaj-ka-rashifal-app/,/tap-arrow-tap-away-puzzle-app/,/panchayat-election-app-india/,/about/,/contact/,/privacy-policy/,/disclaimer/,/sitemap/" | split: "," %}
       {% for p in site.pages %}
         {% if p.title and p.url != '/' and p.url != '/sitemap.xml' and p.url != '/robots.txt' and p.url != '/assets/css/style.css' %}
-          {% unless p.url contains 'app' or p.url contains '/about/' or p.url contains '/contact/' or p.url contains '/privacy-policy/' or p.url contains '/disclaimer/' %}
+          {% unless excluded_urls contains p.url %}
           <div class="feat-card fu" style="text-align:left; display:flex; flex-direction:column; padding: 20px;">
             <h3 style="margin-bottom:10px; font-size:16px; line-height:1.4;"><a href="{{ site.url }}{{ p.url }}" style="color:var(--dark);">{{ p.title }}</a></h3>
             {% if p.description %}<p style="margin-bottom:14px; flex-grow: 1; font-size:13px;">{{ p.description | truncate: 110 }}</p>{% endif %}
