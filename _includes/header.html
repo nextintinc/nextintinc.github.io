@@ -1,6 +1,5 @@
-<div class="preloader" id="pre"><div><div class="pl-logo">Next<span>Int</span> Inc</div><div class="pl-bar"><div class="pl-fill"></div></div></div></div>
-<nav class="mob-nav" id="mobnav">
-  <button class="mob-close" onclick="cnav()"><i class="fa fa-times"></i></button>
+<nav class="mob-nav" id="mobnav" aria-label="Mobile navigation">
+  <button class="mob-close" onclick="cnav()" aria-label="Close navigation menu"><i class="fa fa-times" aria-hidden="true"></i></button>
   <a href="{{ site.url }}/#apps" onclick="cnav()">Apps</a>
   <a href="{{ site.url }}/#blogs" onclick="cnav()">Blogs</a>
   <a href="{{ site.url }}/#features" onclick="cnav()">Features</a>
@@ -12,7 +11,7 @@
   <div class="container">
     <div class="hdr-logo">
       <a href="{{ site.url }}/">
-        <div class="logo-box"><img src="https://play-lh.googleusercontent.com/Or4RveujSOMyGDoB738isZK3h-4GIwZzyBPpZ_AsZeriqZGx0OH7kssiYki36HcZ3g=s512" alt="NextInt Inc Logo" width="40" height="40"></div>
+        <div class="logo-box"><img src="https://play-lh.googleusercontent.com/Or4RveujSOMyGDoB738isZK3h-4GIwZzyBPpZ_AsZeriqZGx0OH7kssiYki36HcZ3g=s128-rw" alt="NextInt Inc Logo" width="40" height="40"></div>
         <div><div class="logo-name">NextInt Inc</div><div class="logo-by">by Vijay Sonawale</div></div>
       </a>
     </div>
@@ -26,6 +25,6 @@
         <li class="menu-cta"><a href="https://play.google.com/store/apps/dev?id=6143739259234112759" target="_blank" rel="noopener"><i class="fab fa-google-play" style="font-size:10px"></i> Play Store</a></li>
       </ul>
     </nav>
-    <button class="mob-toggle" onclick="onav()"><i class="fa fa-bars"></i></button>
+    <button class="mob-toggle" onclick="onav()" aria-label="Open navigation menu"><i class="fa fa-bars" aria-hidden="true"></i></button>
   </div>
 </header>
