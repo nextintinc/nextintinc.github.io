@@ -130,7 +130,8 @@ permalink: /wa-status-saver-app/
 
     /* APP PROMO CARD */
     .app-card { background: var(--white); border-radius: 20px; padding: 28px; max-width: 560px; margin: -44px auto 0; box-shadow: 0 20px 60px rgba(0,0,0,0.13); position: relative; z-index: 10; display: flex; gap: 20px; align-items: center; }
-    .app-icon-placeholder { width: 80px; height: 80px; min-width: 80px; border-radius: 20px; background: linear-gradient(135deg, var(--wa-deeper), var(--wa)); display: flex; align-items: center; justify-content: center; font-size: 38px; flex-shrink: 0; box-shadow: 0 4px 16px rgba(37,211,102,0.3); }
+    .app-icon-placeholder { width: 80px; height: 80px; min-width: 80px; border-radius: 20px; background: linear-gradient(135deg, var(--wa-deeper), var(--wa)); display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; box-shadow: 0 4px 16px rgba(37,211,102,0.3); }
+    .app-icon-placeholder img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .app-card-info h3 { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
     .app-card-info p { font-size: 13px; color: var(--muted); margin-bottom: 14px; line-height: 1.5; }
     .download-btn { display: inline-flex; align-items: center; gap: 8px; background: #01875f; color: white; padding: 10px 22px; border-radius: 8px; font-size: 14px; font-weight: 700; text-decoration: none; transition: all 0.2s; }
@@ -253,7 +254,7 @@ permalink: /wa-status-saver-app/
 <!-- APP PROMO CARD -->
 <div class="layout" style="margin-top: 0; padding-top: 0;">
   <div class="app-card">
-    <div class="app-icon-placeholder">💬</div>
+    <div class="app-icon-placeholder"><img src="https://play-lh.googleusercontent.com/9zE1ygZIMhbVVScO_QTrUy55yEIk5CaSCpWMrG5h0nRdVqNXKFl_Ca_MQU0v10Kx_FaUJt-7v6s3UzRsJOCSgVQ=s512-rw" alt="Wa Status Saver Download Share icon" width="80" height="80"></div>
     <div class="app-card-info">
       <h3>Wa Status Saver Download Share</h3>
       <p>Save photos, videos &amp; GIFs from WhatsApp and WhatsApp Business statuses instantly. Add captions, repost, share anywhere. Free and private.</p>
@@ -338,7 +339,7 @@ permalink: /wa-status-saver-app/
     <div class="feature-card">
       <div class="icon">⚡</div>
       <h4>Fast &amp; Clean Interface</h4>
-      <p>Minimal, intuitive design. Statuses load instantly. No clutter, no ads disrupting your flow.</p>
+      <p>Minimal, intuitive design. Statuses load instantly with a clean, clutter-free workflow inside the app.</p>
     </div>
     <div class="feature-card">
       <div class="icon">📴</div>
@@ -413,8 +414,8 @@ permalink: /wa-status-saver-app/
   <ul>
     <li>🔒 <strong>No account or login</strong> — open the app and start saving instantly</li>
     <li>📵 <strong>Works fully offline</strong> — no internet needed to save statuses</li>
-    <li>🛡️ <strong>Data stays on device</strong> — nothing is uploaded to any server</li>
-    <li>🚫 <strong>No personal data collected</strong> — zero tracking, zero analytics</li>
+    <li>🛡️ <strong>Local file handling</strong> — saved photos and videos stay stored directly on your device gallery</li>
+    <li>🔒 <strong>No WhatsApp credentials needed</strong> — reads locally cached status media without login passwords</li>
     <li>🗑️ <strong>Delete anytime</strong> — uninstall removes everything from your phone</li>
   </ul>
 
