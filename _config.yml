@@ -16,3 +16,9 @@ exclude:
 plugins:
   - jekyll-sitemap
   - jekyll-redirect-from
+
+defaults:
+  - scope:
+      path: "assets/docs"
+    values:
+      sitemap: false
